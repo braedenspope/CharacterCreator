@@ -1,0 +1,139 @@
+<div class="step-content">
+  <h2 class="step-title">Spells</h2>
+
+  @if (!hasSpellcasting()) {
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="no-spells">
+          <mat-icon class="no-spells-icon">block</mat-icon>
+          <p>Your class doesn't use spells. You can skip this step.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="step-description">Choose your {{ className() }} spells.</p>
+
+    <!-- Search -->
+    <mat-form-field appearance="outline" class="full-width search-field">
+      <mat-label>Search spells</mat-label>
+      <input matInput [formControl]="searchControl" placeholder="Search by name...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <!-- Cantrips -->
+    @if (maxCantrips() > 0) {
+      <mat-card class="spell-section">
+        <mat-card-content>
+          <div class="section-header">
+            <h3>Cantrips</h3>
+            <div class="remaining-badge" [class.complete]="cantripsRemaining() === 0">
+              {{ cantripsRemaining() }} remaining
+            </div>
+          </div>
+
+          <mat-accordion>
+            @for (spell of cantrips(); track spell.id) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <mat-checkbox
+                      [checked]="isCantripSelected(spell.id)"
+                      (change)="toggleCantrip(spell.id)"
+                      (click)="$event.stopPropagation()"
+                      class="spell-checkbox">
+                    </mat-checkbox>
+                    <span class="spell-name">{{ spell.name }}</span>
+                  </mat-panel-title>
+                  <mat-panel-description class="spell-meta">
+                    <span class="spell-school">{{ spell.school }}</span>
+                    @if (spell.concentration) {
+                      <mat-chip-set>
+                        <mat-chip class="conc-chip">C</mat-chip>
+                      </mat-chip-set>
+                    }
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="spell-details">
+                  <div class="detail-row"><strong>Casting Time:</strong> {{ spell.castingTime }}</div>
+                  <div class="detail-row"><strong>Range:</strong> {{ spell.range }}</div>
+                  <div class="detail-row"><strong>Components:</strong> {{ spell.components }}</div>
+                  <div class="detail-row"><strong>Duration:</strong> {{ spell.duration }}</div>
+                  <p class="spell-desc">{{ spell.description }}</p>
+                </div>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+
+          @if (cantrips().length === 0) {
+            <p class="muted-text">No cantrips found.</p>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Leveled Spells -->
+    @if (maxSpellLevel() > 0) {
+      <mat-card class="spell-section">
+        <mat-card-content>
+          <div class="section-header">
+            <h3>Spells (Up to {{ getSpellLevelLabel(maxSpellLevel()) }})</h3>
+            <div class="selected-count">
+              {{ selectedSpellIds().length }} selected
+            </div>
+          </div>
+
+          <mat-accordion>
+            @for (spell of spells(); track spell.id) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <mat-checkbox
+                      [checked]="isSpellSelected(spell.id)"
+                      (change)="toggleSpell(spell.id)"
+                      (click)="$event.stopPropagation()"
+                      class="spell-checkbox">
+                    </mat-checkbox>
+                    <span class="spell-name">{{ spell.name }}</span>
+                  </mat-panel-title>
+                  <mat-panel-description class="spell-meta">
+                    <span class="spell-level">{{ getSpellLevelLabel(spell.level) }}</span>
+                    <span class="spell-school">{{ spell.school }}</span>
+                    @if (spell.concentration) {
+                      <mat-chip-set>
+                        <mat-chip class="conc-chip">C</mat-chip>
+                      </mat-chip-set>
+                    }
+                    @if (spell.ritual) {
+                      <mat-chip-set>
+                        <mat-chip class="ritual-chip">R</mat-chip>
+                      </mat-chip-set>
+                    }
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="spell-details">
+                  <div class="detail-row"><strong>Casting Time:</strong> {{ spell.castingTime }}</div>
+                  <div class="detail-row"><strong>Range:</strong> {{ spell.range }}</div>
+                  <div class="detail-row"><strong>Components:</strong> {{ spell.components }}</div>
+                  <div class="detail-row"><strong>Duration:</strong> {{ spell.duration }}</div>
+                  <p class="spell-desc">{{ spell.description }}</p>
+                  @if (spell.higherLevels) {
+                    <p class="higher-levels"><strong>At Higher Levels:</strong> {{ spell.higherLevels }}</p>
+                  }
+                </div>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+
+          @if (spells().length === 0) {
+            <p class="muted-text">No spells found matching your criteria.</p>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()">Next</button>
+  </div>
+</div>

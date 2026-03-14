@@ -1,0 +1,68 @@
+<div class="step-content">
+  <h2 class="step-title">Skill Proficiencies</h2>
+  <p class="step-description">Choose your character's skill proficiencies.</p>
+
+  <!-- Auto-granted from background -->
+  @if (backgroundSkills().length > 0) {
+    <mat-card class="info-card">
+      <mat-card-content>
+        <h3>Background Proficiencies (auto-granted)</h3>
+        <div class="chip-list">
+          @for (skill of backgroundSkills(); track skill) {
+            <mat-chip-set>
+              <mat-chip highlighted>{{ skill }}</mat-chip>
+            </mat-chip-set>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Class skill choices -->
+  <mat-card class="choices-card">
+    <mat-card-content>
+      <div class="choices-header">
+        <h3>Class Skill Choices</h3>
+        <div class="remaining-badge" [class.complete]="remainingChoices() === 0" [class.error]="remainingChoices() < 0">
+          {{ remainingChoices() }} remaining
+        </div>
+      </div>
+
+      @if (availableChoices().length > 0) {
+        <p class="choice-info">Choose {{ numChoices() }} from the highlighted skills:</p>
+      }
+
+      <div class="skills-grid">
+        @for (skill of allSkills; track skill) {
+          <div class="skill-item"
+            [class.auto-granted]="isAutoGranted(skill)"
+            [class.available]="isClassChoice(skill)"
+            [class.selected]="isSelected(skill)"
+            [class.disabled]="!isAutoGranted(skill) && !isClassChoice(skill)">
+            <mat-checkbox
+              [checked]="isAutoGranted(skill) || isSelected(skill)"
+              [disabled]="isAutoGranted(skill) || (!isClassChoice(skill))"
+              (change)="toggleSkill(skill)"
+              class="skill-checkbox">
+              <span class="skill-name">{{ skill }}</span>
+              @if (isAutoGranted(skill)) {
+                <span class="skill-source">(Background)</span>
+              }
+            </mat-checkbox>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (!isValid()) {
+    <div class="validation-message">
+      Please select exactly {{ numChoices() }} class skills to continue.
+    </div>
+  }
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()" [disabled]="!isValid()">Next</button>
+  </div>
+</div>

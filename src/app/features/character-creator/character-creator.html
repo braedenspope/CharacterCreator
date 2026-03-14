@@ -1,0 +1,58 @@
+<div class="character-creator-wrapper">
+  <mat-card class="creator-card">
+    <mat-card-header>
+      <mat-card-title>D&D 5e Character Creator</mat-card-title>
+      <mat-card-subtitle>Step {{ currentStep() + 1 }} of {{ stepLabels.length }}: {{ stepLabels[currentStep()] }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-progress-bar
+      mode="determinate"
+      [value]="progressPercent()"
+      class="progress-bar">
+    </mat-progress-bar>
+
+    <mat-card-content>
+      <mat-stepper
+        #stepper
+        [orientation]="isVertical() ? 'vertical' : 'horizontal'"
+        [linear]="false"
+        [selectedIndex]="currentStep()"
+        (selectionChange)="onStepChange($event)"
+        class="creator-stepper">
+
+        <mat-step [label]="stepLabels[0]">
+          <app-step-basic-info />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[1]">
+          <app-step-ability-scores />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[2]">
+          <app-step-class-options />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[3]">
+          <app-step-background />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[4]">
+          <app-step-skills />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[5]">
+          <app-step-spells />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[6]">
+          <app-step-equipment />
+        </mat-step>
+
+        <mat-step [label]="stepLabels[7]">
+          <app-step-review />
+        </mat-step>
+
+      </mat-stepper>
+    </mat-card-content>
+  </mat-card>
+</div>

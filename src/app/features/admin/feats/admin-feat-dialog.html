@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Feat' : 'Add Feat' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Prerequisite</mat-label>
+      <input matInput formControlName="prerequisite" placeholder="e.g., Strength 13 or higher" />
+    </mat-form-field>
+
+    <mat-divider></mat-divider>
+
+    <div class="asi-section">
+      <div class="section-header">
+        <h3>Ability Score Increases</h3>
+        <button mat-mini-fab color="primary" type="button" (click)="addAbilityIncrease()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+
+      <div formArrayName="abilityScoreIncrease">
+        @for (asi of abilityIncreases.controls; track $index; let i = $index) {
+          <div class="asi-row" [formGroupName]="i">
+            <mat-form-field appearance="outline">
+              <mat-label>Ability</mat-label>
+              <mat-select formControlName="ability">
+                @for (ability of abilities; track ability) {
+                  <mat-option [value]="ability">{{ ability }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="asi-amount">
+              <mat-label>+</mat-label>
+              <input matInput type="number" formControlName="increase" />
+            </mat-form-field>
+            <button mat-icon-button color="warn" type="button" (click)="removeAbilityIncrease(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <mat-slide-toggle formControlName="isActive" color="primary">
+      Active
+    </mat-slide-toggle>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,185 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Class' : 'Add Class' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-tab-group dynamicHeight>
+      <!-- Basic Info Tab -->
+      <mat-tab label="Basic Info">
+        <div class="tab-content">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" />
+            @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+              <mat-error>Name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="3"></textarea>
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Hit Die</mat-label>
+              <mat-select formControlName="hitDie">
+                @for (die of hitDice; track die) {
+                  <mat-option [value]="die">d{{ die }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Primary Ability</mat-label>
+              <mat-select formControlName="primaryAbility">
+                @for (ability of abilities; track ability) {
+                  <mat-option [value]="ability">{{ ability }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label># Skill Choices</mat-label>
+              <input matInput type="number" formControlName="numSkillChoices" />
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Saving Throw Proficiencies (comma-separated)</mat-label>
+            <input matInput formControlName="savingThrowProficiencies" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Armor Proficiencies (comma-separated)</mat-label>
+            <input matInput formControlName="armorProficiencies" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Weapon Proficiencies (comma-separated)</mat-label>
+            <input matInput formControlName="weaponProficiencies" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Skill Choices (comma-separated)</mat-label>
+            <input matInput formControlName="skillChoices" />
+          </mat-form-field>
+
+          <div class="toggle-row">
+            <mat-slide-toggle formControlName="isSpellcaster" color="primary">
+              Spellcaster
+            </mat-slide-toggle>
+
+            <mat-slide-toggle formControlName="isActive" color="primary">
+              Active
+            </mat-slide-toggle>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Features Tab -->
+      <mat-tab label="Features">
+        <div class="tab-content">
+          <div class="section-header">
+            <h3>Class Features</h3>
+            <button mat-mini-fab color="primary" type="button" (click)="addFeature()">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <div formArrayName="features">
+            @for (feature of features.controls; track $index; let i = $index) {
+              <div class="feature-row" [formGroupName]="i">
+                <mat-form-field appearance="outline" class="feature-level">
+                  <mat-label>Level</mat-label>
+                  <input matInput type="number" formControlName="level" />
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="feature-name">
+                  <mat-label>Name</mat-label>
+                  <input matInput formControlName="name" />
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="feature-desc">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" rows="2"></textarea>
+                </mat-form-field>
+                <button mat-icon-button color="warn" type="button" (click)="removeFeature(i)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Subclasses Tab -->
+      <mat-tab label="Subclasses">
+        <div class="tab-content">
+          <div class="section-header">
+            <h3>Subclasses</h3>
+            <button mat-mini-fab color="primary" type="button" (click)="addSubclass()">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <div formArrayName="subclasses">
+            @for (subclass of subclasses.controls; track $index; let si = $index) {
+              <div class="subclass-card" [formGroupName]="si">
+                <div class="subclass-header">
+                  <mat-form-field appearance="outline" class="flex-grow">
+                    <mat-label>Subclass Name</mat-label>
+                    <input matInput formControlName="name" />
+                  </mat-form-field>
+                  <button mat-icon-button color="warn" type="button" (click)="removeSubclass(si)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" rows="2"></textarea>
+                </mat-form-field>
+
+                <div class="section-header">
+                  <h4>Subclass Features</h4>
+                  <button mat-mini-fab color="accent" type="button" (click)="addSubclassFeature(si)">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                </div>
+
+                <div formArrayName="features">
+                  @for (feature of getSubclassFeatures(si).controls; track $index; let fi = $index) {
+                    <div class="feature-row" [formGroupName]="fi">
+                      <mat-form-field appearance="outline" class="feature-level">
+                        <mat-label>Level</mat-label>
+                        <input matInput type="number" formControlName="level" />
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" class="feature-name">
+                        <mat-label>Name</mat-label>
+                        <input matInput formControlName="name" />
+                      </mat-form-field>
+                      <mat-form-field appearance="outline" class="feature-desc">
+                        <mat-label>Description</mat-label>
+                        <textarea matInput formControlName="description" rows="2"></textarea>
+                      </mat-form-field>
+                      <button mat-icon-button color="warn" type="button" (click)="removeSubclassFeature(si, fi)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  }
+                </div>
+
+                <mat-divider></mat-divider>
+              </div>
+            }
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

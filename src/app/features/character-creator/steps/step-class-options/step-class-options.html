@@ -1,0 +1,110 @@
+<div class="step-content">
+  <h2 class="step-title">Class Options</h2>
+  <p class="step-description">Configure your class features and subclass.</p>
+
+  @if (selectedClass(); as cls) {
+    <!-- HP Display -->
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="hp-display">
+          <div class="hp-label">Hit Points at Level 1</div>
+          <div class="hp-value">{{ hitPoints() }}</div>
+          <div class="hp-breakdown">
+            {{ cls.hitDie }} (Hit Die max) + CON modifier
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Class Info -->
+    <mat-card class="info-card">
+      <mat-card-content>
+        <h3>{{ cls.name }}</h3>
+        <p class="class-description">{{ cls.description }}</p>
+
+        <div class="proficiency-section">
+          <div class="prof-group">
+            <strong>Hit Die:</strong> d{{ cls.hitDie }}
+          </div>
+          <div class="prof-group">
+            <strong>Primary Ability:</strong> {{ cls.primaryAbility }}
+          </div>
+          <div class="prof-group">
+            <strong>Saving Throws:</strong> {{ cls.savingThrowProficiencies.join(', ') }}
+          </div>
+          <div class="prof-group">
+            <strong>Armor:</strong> {{ cls.armorProficiencies.join(', ') || 'None' }}
+          </div>
+          <div class="prof-group">
+            <strong>Weapons:</strong> {{ cls.weaponProficiencies.join(', ') || 'None' }}
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Subclass Picker -->
+    @if (subclassAvailable() && availableSubclasses().length > 0) {
+      <mat-card class="info-card">
+        <mat-card-content>
+          <h3>Choose a Subclass</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Subclass</mat-label>
+            <mat-select
+              [value]="selectedSubclassId()"
+              (selectionChange)="onSubclassChange($event.value)">
+              @for (sub of availableSubclasses(); track sub.id) {
+                <mat-option [value]="sub.id">{{ sub.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          @for (sub of availableSubclasses(); track sub.id) {
+            @if (sub.id === selectedSubclassId()) {
+              <p class="subclass-desc">{{ sub.description }}</p>
+            }
+          }
+        </mat-card-content>
+      </mat-card>
+    } @else if (!subclassAvailable()) {
+      <mat-card class="info-card">
+        <mat-card-content>
+          <p class="muted-text">Subclass selection becomes available at a higher level for this class.</p>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Class Features -->
+    @if (levelFeatures().length > 0) {
+      <mat-card class="info-card">
+        <mat-card-content>
+          <h3>Class Features (Level 1 - {{ characterLevel() }})</h3>
+          <mat-list>
+            @for (feature of levelFeatures(); track feature.id) {
+              <mat-list-item class="feature-item">
+                <div class="feature-content">
+                  <div class="feature-header">
+                    <strong>{{ feature.name }}</strong>
+                    <span class="feature-level">Level {{ feature.level }}</span>
+                  </div>
+                  <p class="feature-desc">{{ feature.description }}</p>
+                </div>
+              </mat-list-item>
+              <mat-divider />
+            }
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+    }
+  } @else {
+    <mat-card class="info-card">
+      <mat-card-content>
+        <p class="muted-text">Please select a class in the Basic Info step first.</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()">Next</button>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 300px;
+
+  @media (min-width: 600px) {
+    min-width: 500px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.traits-section {
+  margin: 16px 0;
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    h3 {
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+.trait-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+
+  .trait-name {
+    flex: 0 0 180px;
+
+    @media (max-width: 599px) {
+      flex: 1;
+    }
+  }
+
+  .trait-desc {
+    flex: 1;
+  }
+
+  @media (max-width: 599px) {
+    flex-wrap: wrap;
+  }
+}

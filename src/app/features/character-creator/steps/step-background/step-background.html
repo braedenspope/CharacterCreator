@@ -1,0 +1,164 @@
+<div class="step-content">
+  <h2 class="step-title">Background Details</h2>
+  <p class="step-description">Define your character's personality and backstory.</p>
+
+  @if (background(); as bg) {
+    <!-- Background Feature -->
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <h3>{{ bg.name }} Feature</h3>
+        <div class="feature-name">{{ bg.feature }}</div>
+        <p class="feature-description">{{ bg.featureDescription }}</p>
+
+        <div class="proficiencies">
+          @if (bg.skillProficiencies.length > 0) {
+            <div class="prof-item">
+              <strong>Skill Proficiencies:</strong> {{ bg.skillProficiencies.join(', ') }}
+            </div>
+          }
+          @if (bg.toolProficiencies.length > 0) {
+            <div class="prof-item">
+              <strong>Tool Proficiencies:</strong> {{ bg.toolProficiencies.join(', ') }}
+            </div>
+          }
+          @if (bg.languages.length > 0) {
+            <div class="prof-item">
+              <strong>Languages:</strong> {{ bg.languages.join(', ') }}
+            </div>
+          }
+          @if (bg.equipment.length > 0) {
+            <div class="prof-item">
+              <strong>Equipment:</strong> {{ bg.equipment.join(', ') }}
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card class="feature-card">
+      <mat-card-content>
+        <p class="muted-text">Please select a background in the Basic Info step first.</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Traits Form -->
+  <mat-card class="traits-card">
+    <mat-card-content>
+      <div class="traits-header">
+        <h3>Personality & Traits</h3>
+        <button mat-stroked-button (click)="randomize()">
+          <mat-icon>casino</mat-icon>
+          Randomize All
+        </button>
+      </div>
+
+      <form [formGroup]="form" class="traits-form">
+        <!-- Personality Traits -->
+        <div class="trait-section">
+          <div class="trait-label">
+            <span>Personality Traits</span>
+            <button mat-button (click)="toggleCustom('personalityTraits')" class="toggle-btn">
+              {{ useCustom()['personalityTraits'] ? 'Choose from list' : 'Write custom' }}
+            </button>
+          </div>
+          @if (useCustom()['personalityTraits']) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Custom personality trait</mat-label>
+              <textarea matInput formControlName="customPersonalityTraits" rows="2"></textarea>
+            </mat-form-field>
+          } @else {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Personality Trait</mat-label>
+              <mat-select formControlName="personalityTraits">
+                @for (trait of personalityTraits; track trait) {
+                  <mat-option [value]="trait">{{ trait }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+        </div>
+
+        <!-- Ideals -->
+        <div class="trait-section">
+          <div class="trait-label">
+            <span>Ideal</span>
+            <button mat-button (click)="toggleCustom('ideals')" class="toggle-btn">
+              {{ useCustom()['ideals'] ? 'Choose from list' : 'Write custom' }}
+            </button>
+          </div>
+          @if (useCustom()['ideals']) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Custom ideal</mat-label>
+              <textarea matInput formControlName="customIdeals" rows="2"></textarea>
+            </mat-form-field>
+          } @else {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Ideal</mat-label>
+              <mat-select formControlName="ideals">
+                @for (ideal of ideals; track ideal) {
+                  <mat-option [value]="ideal">{{ ideal }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+        </div>
+
+        <!-- Bonds -->
+        <div class="trait-section">
+          <div class="trait-label">
+            <span>Bond</span>
+            <button mat-button (click)="toggleCustom('bonds')" class="toggle-btn">
+              {{ useCustom()['bonds'] ? 'Choose from list' : 'Write custom' }}
+            </button>
+          </div>
+          @if (useCustom()['bonds']) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Custom bond</mat-label>
+              <textarea matInput formControlName="customBonds" rows="2"></textarea>
+            </mat-form-field>
+          } @else {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Bond</mat-label>
+              <mat-select formControlName="bonds">
+                @for (bond of bondOptions; track bond) {
+                  <mat-option [value]="bond">{{ bond }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+        </div>
+
+        <!-- Flaws -->
+        <div class="trait-section">
+          <div class="trait-label">
+            <span>Flaw</span>
+            <button mat-button (click)="toggleCustom('flaws')" class="toggle-btn">
+              {{ useCustom()['flaws'] ? 'Choose from list' : 'Write custom' }}
+            </button>
+          </div>
+          @if (useCustom()['flaws']) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Custom flaw</mat-label>
+              <textarea matInput formControlName="customFlaws" rows="2"></textarea>
+            </mat-form-field>
+          } @else {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Flaw</mat-label>
+              <mat-select formControlName="flaws">
+                @for (flaw of flawOptions; track flaw) {
+                  <mat-option [value]="flaw">{{ flaw }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()">Next</button>
+  </div>
+</div>

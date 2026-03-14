@@ -1,0 +1,68 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Classes</h1>
+    <button mat-raised-button color="primary" (click)="openDialog()">
+      <mat-icon>add</mat-icon>
+      Add Class
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table mat-table [dataSource]="classes()" class="admin-table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let cls">{{ cls.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="hitDie">
+          <th mat-header-cell *matHeaderCellDef>Hit Die</th>
+          <td mat-cell *matCellDef="let cls">d{{ cls.hitDie }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="spellcaster">
+          <th mat-header-cell *matHeaderCellDef>Spellcaster</th>
+          <td mat-cell *matCellDef="let cls">
+            <mat-icon [class.text-green]="cls.isSpellcaster" [class.text-muted]="!cls.isSpellcaster">
+              {{ cls.isSpellcaster ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="active">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let cls">
+            <mat-chip [highlighted]="cls.isActive" [color]="cls.isActive ? 'primary' : 'warn'">
+              {{ cls.isActive ? 'Active' : 'Inactive' }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let cls">
+            <button mat-icon-button color="primary" (click)="openDialog(cls)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteClass(cls)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row no-data-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            No classes found. Click "Add Class" to create one.
+          </td>
+        </tr>
+      </table>
+    </div>
+  }
+</div>

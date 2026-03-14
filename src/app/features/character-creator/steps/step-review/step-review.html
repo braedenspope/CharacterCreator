@@ -1,0 +1,250 @@
+<div class="step-content">
+  <h2 class="step-title">Review Your Character</h2>
+  <p class="step-description">Double-check everything before saving.</p>
+
+  @if (review(); as data) {
+    <!-- Basic Info -->
+    <mat-card class="review-card">
+      <mat-card-content>
+        <h3 class="section-title">
+          <mat-icon>person</mat-icon>
+          Basic Information
+        </h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Name</span>
+            <span class="info-value">{{ data.name || '(unnamed)' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Race</span>
+            <span class="info-value">
+              {{ data.race?.name ?? '--' }}
+              @if (data.subrace) {
+                ({{ data.subrace.name }})
+              }
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Class</span>
+            <span class="info-value">
+              {{ data.characterClass?.name ?? '--' }}
+              @if (data.subclass) {
+                - {{ data.subclass.name }}
+              }
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Level</span>
+            <span class="info-value">{{ data.level }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Background</span>
+            <span class="info-value">{{ data.background?.name ?? '--' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Alignment</span>
+            <span class="info-value">{{ data.alignment || '--' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Hit Points</span>
+            <span class="info-value hp">{{ data.hitPoints }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Ability Scores -->
+    <mat-card class="review-card">
+      <mat-card-content>
+        <h3 class="section-title">
+          <mat-icon>fitness_center</mat-icon>
+          Ability Scores
+        </h3>
+        <div class="ability-grid">
+          @for (entry of getAbilityEntries(); track entry.key) {
+            <div class="ability-block">
+              <span class="ability-name">{{ entry.label }}</span>
+              <span class="ability-score">{{ entry.score }}</span>
+              <span class="ability-mod">{{ getModifier(entry.score) }}</span>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Class Features -->
+    @if (data.characterClass) {
+      <mat-card class="review-card">
+        <mat-card-content>
+          <h3 class="section-title">
+            <mat-icon>auto_awesome</mat-icon>
+            Class Features
+          </h3>
+          <div class="prof-section">
+            <div class="prof-row">
+              <strong>Hit Die:</strong> d{{ data.characterClass.hitDie }}
+            </div>
+            <div class="prof-row">
+              <strong>Saving Throws:</strong> {{ data.characterClass.savingThrowProficiencies.join(', ') }}
+            </div>
+            <div class="prof-row">
+              <strong>Armor:</strong> {{ data.characterClass.armorProficiencies.join(', ') || 'None' }}
+            </div>
+            <div class="prof-row">
+              <strong>Weapons:</strong> {{ data.characterClass.weaponProficiencies.join(', ') || 'None' }}
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Background -->
+    @if (data.background) {
+      <mat-card class="review-card">
+        <mat-card-content>
+          <h3 class="section-title">
+            <mat-icon>history_edu</mat-icon>
+            Background
+          </h3>
+          <div class="bg-feature">
+            <strong>{{ data.background.feature }}</strong>
+          </div>
+          @if (data.personalityTraits) {
+            <div class="trait-row">
+              <span class="trait-label">Personality:</span> {{ data.personalityTraits }}
+            </div>
+          }
+          @if (data.ideals) {
+            <div class="trait-row">
+              <span class="trait-label">Ideal:</span> {{ data.ideals }}
+            </div>
+          }
+          @if (data.bonds) {
+            <div class="trait-row">
+              <span class="trait-label">Bond:</span> {{ data.bonds }}
+            </div>
+          }
+          @if (data.flaws) {
+            <div class="trait-row">
+              <span class="trait-label">Flaw:</span> {{ data.flaws }}
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Skills -->
+    @if (data.skillProficiencies.length > 0) {
+      <mat-card class="review-card">
+        <mat-card-content>
+          <h3 class="section-title">
+            <mat-icon>psychology</mat-icon>
+            Skill Proficiencies
+          </h3>
+          <div class="chip-list">
+            <mat-chip-set>
+              @for (skill of data.skillProficiencies; track skill) {
+                <mat-chip>{{ skill }}</mat-chip>
+              }
+            </mat-chip-set>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Spells -->
+    @if (data.spellIds.length > 0) {
+      <mat-card class="review-card">
+        <mat-card-content>
+          <h3 class="section-title">
+            <mat-icon>auto_fix_high</mat-icon>
+            Spells
+          </h3>
+          <p class="spell-count">{{ data.spellIds.length }} spells selected</p>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Equipment -->
+    @if (data.equipmentIds.length > 0) {
+      <mat-card class="review-card">
+        <mat-card-content>
+          <h3 class="section-title">
+            <mat-icon>inventory_2</mat-icon>
+            Equipment
+          </h3>
+          <p class="equip-count">{{ data.equipmentIds.length }} items in inventory</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  } @else {
+    <mat-card class="review-card">
+      <mat-card-content>
+        <p class="muted-text">Loading character summary...</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Actions -->
+  <mat-card class="actions-card">
+    <mat-card-content>
+      <div class="action-buttons">
+        <button mat-flat-button color="primary"
+          (click)="saveCharacter()"
+          [disabled]="saving() || exporting()"
+          class="action-btn">
+          @if (saving()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          Save Character
+        </button>
+
+        <div class="export-section">
+          <button mat-stroked-button color="accent"
+            (click)="toggleExportEmail()"
+            [disabled]="saving() || exporting()"
+            class="action-btn">
+            <mat-icon>upload</mat-icon>
+            Export to Roll20
+          </button>
+
+          @if (showExportEmail()) {
+            <div class="export-email">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email (optional)</mat-label>
+                <input matInput [formControl]="exportEmailControl" placeholder="your@email.com">
+                @if (exportEmailControl.hasError('email')) {
+                  <mat-error>Please enter a valid email</mat-error>
+                }
+              </mat-form-field>
+              <button mat-flat-button color="accent"
+                (click)="exportToRoll20()"
+                [disabled]="exporting() || exportEmailControl.invalid"
+                class="confirm-export-btn">
+                @if (exporting()) {
+                  <mat-spinner diameter="20"></mat-spinner>
+                } @else {
+                  Confirm Export
+                }
+              </button>
+            </div>
+          }
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <button mat-button color="warn" (click)="startOver()" class="start-over-btn">
+          <mat-icon>refresh</mat-icon>
+          Start Over
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <span></span>
+  </div>
+</div>

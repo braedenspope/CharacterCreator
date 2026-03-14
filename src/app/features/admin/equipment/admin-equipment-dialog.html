@@ -1,0 +1,89 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Equipment' : 'Add Equipment' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        @for (cat of categories; track cat) {
+          <mat-option [value]="cat">{{ cat }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="cost-amount">
+        <mat-label>Cost</mat-label>
+        <input matInput type="number" formControlName="costAmount" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="cost-unit">
+        <mat-label>Unit</mat-label>
+        <mat-select formControlName="costUnit">
+          @for (unit of costUnits; track unit) {
+            <mat-option [value]="unit">{{ unit }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Weight (lb.)</mat-label>
+        <input matInput type="number" formControlName="weight" />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Properties (comma-separated)</mat-label>
+      <input matInput formControlName="properties" placeholder="Light, Finesse, Thrown (20/60)" />
+    </mat-form-field>
+
+    @if (isWeapon) {
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Damage</mat-label>
+          <input matInput formControlName="damage" placeholder="1d8" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Damage Type</mat-label>
+          <mat-select formControlName="damageType">
+            @for (type of damageTypes; track type) {
+              <mat-option [value]="type">{{ type || 'None' }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    }
+
+    @if (isArmor) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Armor Class</mat-label>
+        <input matInput formControlName="armorClass" placeholder="14 + Dex modifier (max 2)" />
+      </mat-form-field>
+    }
+
+    <mat-slide-toggle formControlName="isActive" color="primary">
+      Active
+    </mat-slide-toggle>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

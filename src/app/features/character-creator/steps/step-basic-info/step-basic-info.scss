@@ -1,0 +1,47 @@
+.step-content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+}
+
+.step-description {
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0 0 24px 0;
+  font-size: 0.875rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+  button {
+    min-height: 48px;
+    min-width: 100px;
+  }
+}
+
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

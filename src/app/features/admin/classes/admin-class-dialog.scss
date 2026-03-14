@@ -1,0 +1,92 @@
+.dialog-form {
+  min-width: 300px;
+
+  @media (min-width: 600px) {
+    min-width: 560px;
+  }
+}
+
+.tab-content {
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.flex-grow {
+  flex: 1;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.toggle-row {
+  display: flex;
+  gap: 24px;
+  margin: 12px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  h3, h4 {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.feature-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+
+  .feature-level {
+    flex: 0 0 80px;
+  }
+
+  .feature-name {
+    flex: 0 0 180px;
+
+    @media (max-width: 599px) {
+      flex: 1;
+    }
+  }
+
+  .feature-desc {
+    flex: 1;
+  }
+
+  @media (max-width: 599px) {
+    flex-wrap: wrap;
+  }
+}
+
+.subclass-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fafafa;
+
+  .subclass-header {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}

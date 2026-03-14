@@ -1,0 +1,94 @@
+<div class="step-content">
+  <h2 class="step-title">Basic Information</h2>
+  <p class="step-description">Define your character's core identity.</p>
+
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Character Name</mat-label>
+      <input matInput formControlName="name" placeholder="Enter character name">
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+      @if (form.get('name')?.hasError('minlength')) {
+        <mat-error>Name must be at least 2 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Race</mat-label>
+      <mat-select formControlName="raceId">
+        @for (race of races; track race.id) {
+          <mat-option [value]="race.id">{{ race.name }}</mat-option>
+        }
+      </mat-select>
+      @if (form.get('raceId')?.hasError('required') && form.get('raceId')?.touched) {
+        <mat-error>Race is required</mat-error>
+      }
+    </mat-form-field>
+
+    @if (subraces.length > 0) {
+      <mat-form-field appearance="outline">
+        <mat-label>Subrace</mat-label>
+        <mat-select formControlName="subraceId">
+          @for (subrace of subraces; track subrace.id) {
+            <mat-option [value]="subrace.id">{{ subrace.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>Class</mat-label>
+      <mat-select formControlName="classId">
+        @for (cls of classes; track cls.id) {
+          <mat-option [value]="cls.id">{{ cls.name }}</mat-option>
+        }
+      </mat-select>
+      @if (form.get('classId')?.hasError('required') && form.get('classId')?.touched) {
+        <mat-error>Class is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Level</mat-label>
+      <input matInput type="number" formControlName="level" min="1" max="20">
+      @if (form.get('level')?.hasError('min')) {
+        <mat-error>Level must be at least 1</mat-error>
+      }
+      @if (form.get('level')?.hasError('max')) {
+        <mat-error>Level cannot exceed 20</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Background</mat-label>
+      <mat-select formControlName="backgroundId">
+        @for (bg of backgrounds; track bg.id) {
+          <mat-option [value]="bg.id">{{ bg.name }}</mat-option>
+        }
+      </mat-select>
+      @if (form.get('backgroundId')?.hasError('required') && form.get('backgroundId')?.touched) {
+        <mat-error>Background is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Alignment</mat-label>
+      <mat-select formControlName="alignment">
+        @for (alignment of alignments; track alignment) {
+          <mat-option [value]="alignment">{{ alignment }}</mat-option>
+        }
+      </mat-select>
+      @if (form.get('alignment')?.hasError('required') && form.get('alignment')?.touched) {
+        <mat-error>Alignment is required</mat-error>
+      }
+    </mat-form-field>
+  </form>
+
+  <div class="step-actions">
+    <span></span>
+    <button mat-flat-button color="primary" (click)="onNext()">
+      Next
+    </button>
+  </div>
+</div>

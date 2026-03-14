@@ -1,0 +1,132 @@
+.step-content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+}
+
+.step-description {
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0 0 16px 0;
+  font-size: 0.875rem;
+}
+
+.info-card {
+  margin-bottom: 16px;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 12px 0;
+  }
+}
+
+.hp-display {
+  text-align: center;
+  padding: 8px;
+}
+
+.hp-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 4px;
+}
+
+.hp-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #d32f2f;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hp-breakdown {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.class-description {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 16px;
+}
+
+.proficiency-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prof-group {
+  font-size: 0.875rem;
+
+  strong {
+    color: rgba(0, 0, 0, 0.87);
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.subclass-desc {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-top: 8px;
+}
+
+.muted-text {
+  color: rgba(0, 0, 0, 0.5);
+  font-style: italic;
+  text-align: center;
+  padding: 16px;
+}
+
+.feature-item {
+  height: auto !important;
+  padding: 12px 0;
+}
+
+.feature-content {
+  width: 100%;
+}
+
+.feature-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.feature-level {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.04);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.feature-desc {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+  button {
+    min-height: 48px;
+    min-width: 100px;
+  }
+}

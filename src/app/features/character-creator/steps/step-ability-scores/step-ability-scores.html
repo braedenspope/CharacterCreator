@@ -1,0 +1,142 @@
+<div class="step-content">
+  <h2 class="step-title">Ability Scores</h2>
+  <p class="step-description">Choose how to generate your ability scores.</p>
+
+  <mat-button-toggle-group
+    [value]="method()"
+    (change)="onMethodChange($event.value)"
+    class="method-toggle">
+    <mat-button-toggle value="standard">Standard Array</mat-button-toggle>
+    <mat-button-toggle value="pointbuy">Point Buy</mat-button-toggle>
+    <mat-button-toggle value="roll">Roll</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <!-- Standard Array -->
+  @if (method() === 'standard') {
+    <mat-card class="method-card">
+      <mat-card-content>
+        <p class="method-info">Assign these values to your abilities: <strong>15, 14, 13, 12, 10, 8</strong></p>
+        <div class="ability-grid">
+          @for (ability of abilities; track ability.key) {
+            <div class="ability-row">
+              <span class="ability-label">{{ ability.fullName }}</span>
+              <mat-form-field appearance="outline" class="ability-select">
+                <mat-select
+                  [value]="standardAssignments()[ability.key]"
+                  (selectionChange)="onStandardAssign(ability.key, $event.value)"
+                  placeholder="--">
+                  @if (standardAssignments()[ability.key] !== null) {
+                    <mat-option [value]="standardAssignments()[ability.key]">
+                      {{ standardAssignments()[ability.key] }}
+                    </mat-option>
+                  }
+                  @for (val of getAvailableStandardValues(ability.key); track val) {
+                    <mat-option [value]="val">{{ val }}</mat-option>
+                  }
+                  <mat-option [value]="null">-- Clear --</mat-option>
+                </mat-select>
+              </mat-form-field>
+              @if (getRacialBonus(ability.key); as bonus) {
+                <span class="racial-bonus">+{{ bonus }}</span>
+              }
+              <span class="final-score">= {{ finalScores()[ability.key] }} ({{ getModifier(finalScores()[ability.key]) }})</span>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Point Buy -->
+  @if (method() === 'pointbuy') {
+    <mat-card class="method-card">
+      <mat-card-content>
+        <div class="points-header">
+          <p class="method-info">Spend <strong>27 points</strong> to set your ability scores (8-15 range).</p>
+          <div class="points-remaining" [class.over-budget]="pointsRemaining() < 0">
+            Points remaining: <strong>{{ pointsRemaining() }}</strong> / {{ totalPoints }}
+          </div>
+        </div>
+        <div class="ability-grid">
+          @for (ability of abilities; track ability.key) {
+            <div class="ability-row">
+              <span class="ability-label">{{ ability.fullName }}</span>
+              <div class="point-buy-controls">
+                <button mat-icon-button
+                  (click)="decrementScore(ability.key)"
+                  [disabled]="!canDecrement(ability.key)">
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span class="score-value">{{ pointBuyScores()[ability.key] }}</span>
+                <button mat-icon-button
+                  (click)="incrementScore(ability.key)"
+                  [disabled]="!canIncrement(ability.key)">
+                  <mat-icon>add</mat-icon>
+                </button>
+                <span class="point-cost">({{ pointCost(pointBuyScores()[ability.key]) }} pts)</span>
+              </div>
+              @if (getRacialBonus(ability.key); as bonus) {
+                <span class="racial-bonus">+{{ bonus }}</span>
+              }
+              <span class="final-score">= {{ finalScores()[ability.key] }} ({{ getModifier(finalScores()[ability.key]) }})</span>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Roll -->
+  @if (method() === 'roll') {
+    <mat-card class="method-card">
+      <mat-card-content>
+        <div class="roll-header">
+          <p class="method-info">Roll 4d6 and drop the lowest die for each ability score.</p>
+          <button mat-flat-button color="accent" (click)="rollAll()">
+            Roll All
+          </button>
+        </div>
+        <div class="ability-grid">
+          @for (ability of abilities; track ability.key) {
+            <div class="ability-row">
+              <span class="ability-label">{{ ability.fullName }}</span>
+              <div class="roll-controls">
+                <button mat-stroked-button (click)="rollSingle(ability.key)" class="roll-btn">
+                  Roll
+                </button>
+                <span class="score-value">
+                  {{ rolledScores()[ability.key] ?? '--' }}
+                </span>
+              </div>
+              @if (getRacialBonus(ability.key); as bonus) {
+                <span class="racial-bonus">+{{ bonus }}</span>
+              }
+              <span class="final-score">= {{ finalScores()[ability.key] }} ({{ getModifier(finalScores()[ability.key]) }})</span>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Racial Bonuses Summary -->
+  @if (racialBonuses().length > 0) {
+    <mat-card class="racial-summary">
+      <mat-card-content>
+        <h3>Racial Ability Bonuses</h3>
+        <div class="bonus-chips">
+          @for (bonus of racialBonuses(); track bonus.id) {
+            <mat-chip-set>
+              <mat-chip highlighted>{{ bonus.ability }} +{{ bonus.increase }}</mat-chip>
+            </mat-chip-set>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()">Next</button>
+  </div>
+</div>

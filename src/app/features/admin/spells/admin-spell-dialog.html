@@ -1,0 +1,98 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Spell' : 'Add Spell' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Level</mat-label>
+        <mat-select formControlName="level">
+          @for (lvl of spellLevels; track lvl) {
+            <mat-option [value]="lvl">{{ lvl === 0 ? 'Cantrip' : 'Level ' + lvl }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>School</mat-label>
+        <mat-select formControlName="school">
+          @for (school of schools; track school) {
+            <mat-option [value]="school">{{ school }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Casting Time</mat-label>
+        <input matInput formControlName="castingTime" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Range</mat-label>
+        <input matInput formControlName="range" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Duration</mat-label>
+        <input matInput formControlName="duration" />
+      </mat-form-field>
+    </div>
+
+    <div class="components-section">
+      <h4>Components</h4>
+      <div class="checkbox-row">
+        <mat-checkbox formControlName="componentsV" color="primary">V (Verbal)</mat-checkbox>
+        <mat-checkbox formControlName="componentsS" color="primary">S (Somatic)</mat-checkbox>
+        <mat-checkbox formControlName="componentsM" color="primary">M (Material)</mat-checkbox>
+      </div>
+
+      @if (form.get('componentsM')?.value) {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Material Description</mat-label>
+          <input matInput formControlName="materialDescription" />
+        </mat-form-field>
+      }
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>At Higher Levels</mat-label>
+      <textarea matInput formControlName="higherLevels" rows="2"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Classes</mat-label>
+      <mat-select formControlName="classes" multiple>
+        @for (cls of availableClasses; track cls) {
+          <mat-option [value]="cls">{{ cls }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="toggle-row">
+      <mat-slide-toggle formControlName="ritual" color="primary">Ritual</mat-slide-toggle>
+      <mat-slide-toggle formControlName="concentration" color="primary">Concentration</mat-slide-toggle>
+      <mat-slide-toggle formControlName="isActive" color="primary">Active</mat-slide-toggle>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

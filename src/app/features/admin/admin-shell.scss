@@ -1,0 +1,51 @@
+.admin-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.admin-toolbar {
+  background: #1a237e;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .toolbar-title {
+    margin-left: 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+}
+
+.sidenav-container {
+  flex: 1;
+}
+
+.admin-sidenav {
+  width: 240px;
+  background: #f5f5f5;
+  border-right: 1px solid #e0e0e0;
+
+  .active-link {
+    background: rgba(26, 35, 126, 0.08);
+    color: #1a237e;
+
+    mat-icon {
+      color: #1a237e;
+    }
+  }
+}
+
+.admin-content {
+  padding: 24px;
+  background: #fafafa;
+
+  @media (max-width: 599px) {
+    padding: 16px;
+  }
+}

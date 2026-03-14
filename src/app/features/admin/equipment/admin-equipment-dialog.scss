@@ -1,0 +1,34 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 300px;
+
+  @media (min-width: 600px) {
+    min-width: 500px;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .cost-amount {
+    flex: 2;
+  }
+
+  .cost-unit {
+    flex: 1;
+    min-width: 80px;
+  }
+}

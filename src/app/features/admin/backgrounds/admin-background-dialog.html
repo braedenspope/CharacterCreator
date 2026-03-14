@@ -1,0 +1,79 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Background' : 'Add Background' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Skill Proficiencies (comma-separated)</mat-label>
+      <input matInput formControlName="skillProficiencies" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tool Proficiencies (comma-separated)</mat-label>
+      <input matInput formControlName="toolProficiencies" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Languages (comma-separated)</mat-label>
+      <input matInput formControlName="languages" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Equipment (comma-separated)</mat-label>
+      <input matInput formControlName="equipment" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Feature Name</mat-label>
+      <input matInput formControlName="feature" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Feature Description</mat-label>
+      <textarea matInput formControlName="featureDescription" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Personality Traits (one per line)</mat-label>
+      <textarea matInput formControlName="personalityTraits" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Ideals (one per line)</mat-label>
+      <textarea matInput formControlName="ideals" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Bonds (one per line)</mat-label>
+      <textarea matInput formControlName="bonds" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Flaws (one per line)</mat-label>
+      <textarea matInput formControlName="flaws" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="isActive" color="primary">
+      Active
+    </mat-slide-toggle>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()">
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>

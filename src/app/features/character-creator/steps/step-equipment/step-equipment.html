@@ -1,0 +1,118 @@
+<div class="step-content">
+  <h2 class="step-title">Equipment</h2>
+  <p class="step-description">Outfit your character with gear and supplies.</p>
+
+  <!-- Background Equipment -->
+  @if (backgroundEquipment().length > 0) {
+    <mat-card class="bg-equipment-card">
+      <mat-card-content>
+        <h3>Background Equipment (auto-included)</h3>
+        <div class="bg-items">
+          @for (item of backgroundEquipment(); track item) {
+            <div class="bg-item">{{ item }}</div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Selected Equipment Summary -->
+  @if (selectedEquipment().length > 0) {
+    <mat-card class="selected-card">
+      <mat-card-content>
+        <div class="selected-header">
+          <h3>Your Equipment</h3>
+          <span class="weight-total">Total Weight: {{ totalWeight() | number:'1.1-1' }} lb</span>
+        </div>
+        <div class="selected-list">
+          @for (entry of selectedEquipment(); track entry.item.id) {
+            <div class="selected-item">
+              <div class="item-info">
+                <span class="item-name">{{ entry.item.name }}</span>
+                <span class="item-details">{{ entry.item.category }} | {{ entry.item.weight }} lb</span>
+              </div>
+              <div class="quantity-controls">
+                <button mat-icon-button (click)="removeItem(entry.item.id)" class="qty-btn">
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span class="quantity">{{ entry.quantity }}</span>
+                <button mat-icon-button (click)="addItem(entry.item)" class="qty-btn">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Equipment Browser -->
+  <mat-card class="browser-card">
+    <mat-card-content>
+      <h3>Equipment Browser</h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Search equipment</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Search by name...">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <!-- Category Filter -->
+      <div class="category-filters">
+        @for (cat of categories(); track cat) {
+          <button mat-stroked-button
+            [class.active]="selectedCategory() === cat"
+            (click)="selectCategory(cat)"
+            class="category-chip">
+            {{ cat }}
+          </button>
+        }
+        @if (selectedCategory()) {
+          <button mat-button (click)="selectCategory(null)" class="clear-filter">
+            Clear filter
+          </button>
+        }
+      </div>
+
+      <!-- Equipment List -->
+      <div class="equipment-list">
+        @for (item of filteredEquipment(); track item.id) {
+          <div class="equipment-item">
+            <div class="equip-info">
+              <div class="equip-name">{{ item.name }}</div>
+              <div class="equip-meta">
+                <span class="equip-category">{{ item.category }}</span>
+                <span class="equip-cost">{{ item.cost }}</span>
+                <span class="equip-weight">{{ item.weight }} lb</span>
+              </div>
+              @if (item.damage) {
+                <div class="equip-damage">{{ item.damage }} {{ item.damageType }}</div>
+              }
+              @if (item.armorClass) {
+                <div class="equip-ac">AC: {{ item.armorClass }}</div>
+              }
+            </div>
+            <div class="equip-actions">
+              @if (getQuantity(item.id) > 0) {
+                <span class="in-inventory">{{ getQuantity(item.id) }} in inventory</span>
+              }
+              <button mat-icon-button color="primary" (click)="addItem(item)" class="add-btn">
+                <mat-icon>add_circle</mat-icon>
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (filteredEquipment().length === 0) {
+          <p class="muted-text">No equipment found matching your search.</p>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="step-actions">
+    <button mat-stroked-button (click)="onPrev()">Back</button>
+    <button mat-flat-button color="primary" (click)="onNext()">Next</button>
+  </div>
+</div>
